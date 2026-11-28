@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { CalcIcon } from "../icons";
 import "./Form.css";
 
@@ -31,13 +31,24 @@ export default function Form({
   const [interestError, setInterestError] = useState("");
   const [termError, setTermError] = useState("");
 
+  function handleAmountChange(e: React.ChangeEvent<HTMLInputElement>) {
+    setAmount(e.target.value);
+    validateInput(setAmountError, e.target.value);
+  }
+  function handleInterestChange(e: React.ChangeEvent<HTMLInputElement>) {
+    setInterest(e.target.value);
+    validateInput(setInterestError, e.target.value);
+  }
+  function handleTermChange(e: React.ChangeEvent<HTMLInputElement>) {
+    setTerm(e.target.value);
+    validateInput(setTermError, e.target.value);
+  }
   function handleCalculate(e: React.MouseEvent) {
     e.preventDefault();
 
-    // Handle missing Fields
-    setAmountError(amount === "" ? "This field is required" : "");
-    setInterestError(interest === "" ? "This field is required" : "");
-    setTermError(term === "" ? "This field is required" : "");
+    validateInput(setAmountError, amount);
+    validateInput(setInterestError, interest);
+    validateInput(setTermError, term);
 
     // Calculate
     calculate();
@@ -58,7 +69,7 @@ export default function Form({
             type="text"
             id="mortgage-amount"
             value={amount}
-            onChange={(e) => setAmount(e.target.value)}
+            onChange={handleAmountChange}
           />
           {amountError && <p>{amountError}</p>}
         </div>
@@ -69,7 +80,7 @@ export default function Form({
             type="text"
             id="mortgage-term"
             value={term}
-            onChange={(e) => setTerm(e.target.value)}
+            onChange={handleTermChange}
           />
           <span>years</span>
           {termError && <p>{termError}</p>}
@@ -81,7 +92,7 @@ export default function Form({
             type="text"
             id="interest-rate"
             value={interest}
-            onChange={(e) => setInterest(e.target.value)}
+            onChange={handleInterestChange}
           />
           <span>%</span>
           {interestError && <p>{interestError}</p>}
@@ -126,4 +137,14 @@ export default function Form({
       </main>
     </form>
   );
+}
+
+function validateInput(setError: (i: string) => void, val: string) {
+  if (val === "") {
+    setError("This field is required");
+  } else if (Number.isFinite(Number(val))) {
+    setError("");
+  } else {
+    setError("Invalid value");
+  }
 }
