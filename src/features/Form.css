@@ -1,0 +1,83 @@
+.form {
+  padding-block: 1rem;
+}
+.form__header h1 {
+  color: var(--slate-900);
+  margin-block: 0.5rem;
+}
+.form__clear-btn {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+}
+.form__clear-txt {
+  border-bottom: var(--slate-500) solid 2px;
+  color: var(--slate-700);
+  font-size: 1.125rem;
+}
+.form-content {
+  padding-block: 1rem;
+  color: var(--slate-700);
+
+  display: grid;
+  gap: 0.5rem;
+}
+.form__input {
+  border: var(--slate-500) solid 1px;
+  border-radius: 8px;
+  margin-block: 0.5rem;
+
+  display: flex;
+  gap: 0.5rem;
+  overflow: hidden;
+}
+input[type="text"] {
+  border: none;
+  outline: none;
+  padding: 0.5rem;
+  width: 100%;
+  font: inherit;
+  font-weight: 500;
+  font-size: 1.125rem;
+  color: var(--slate-900);
+}
+.form__unit {
+  padding: 0.5rem 1rem;
+  background-color: var(--slate-100);
+  font-weight: 600;
+}
+.form__unit--right {
+  margin-inline: auto 0;
+}
+.form-content fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+.form__input--radio {
+  color: var(--slate-900);
+  padding: 0.5rem 1rem;
+  gap: 1rem;
+  font-weight: 500;
+
+  &:has(input[type="radio"]:checked) {
+    border: hsl(from var(--lime) h s l / 0.5) solid 1px;
+    background-color: hsl(from var(--lime) h s l / 0.25);
+  }
+}
+input[type="radio"] {
+  margin: 0;
+}
+.form__calc-btn {
+  border: none;
+  border-radius: 100vw;
+  font: inherit;
+  font-weight: 500;
+  color: var(--slate-900);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--lime);
+  padding: 1rem;
+}
