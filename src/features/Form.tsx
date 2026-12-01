@@ -27,12 +27,22 @@ export default function Form({
   calculate,
   onClear,
 }: IForm) {
+  const [displayedAmount, setDisplayedAmount] = useState("");
   const [amountError, setAmountError] = useState("");
   const [interestError, setInterestError] = useState("");
   const [termError, setTermError] = useState("");
 
+  function handleAmountFocus() {
+    setDisplayedAmount(amount);
+  }
+  function handleAmountBlur() {
+    setDisplayedAmount(
+      amount === "" ? "" : Number(amount).toLocaleString("en-US"),
+    );
+  }
   function handleAmountChange(e: React.ChangeEvent<HTMLInputElement>) {
     setAmount(e.target.value);
+    setDisplayedAmount(e.target.value);
     validateInput(setAmountError, e.target.value);
   }
   function handleInterestChange(e: React.ChangeEvent<HTMLInputElement>) {
@@ -54,54 +64,63 @@ export default function Form({
     calculate();
   }
   return (
-    <form className="form">
+    <form className="form container">
       <header className="form__header">
         <h1>Mortgage Calculator</h1>
         <button className="form__clear-btn" type="reset" onClick={onClear}>
-          Clear All
+          <span className="form__clear-txt">Clear All</span>
         </button>
       </header>
       <main className="form-content">
-        <label htmlFor="mortgage-amount">Mortgage Amount</label>
-        <div className="form__mortgage-amount">
-          <span>£</span>
-          <input
-            type="text"
-            id="mortgage-amount"
-            value={amount}
-            onChange={handleAmountChange}
-          />
+        <div>
+          <label htmlFor="mortgage-amount">Mortgage Amount</label>
+          <div className="form__input">
+            <span className="form__unit">£</span>
+            <input
+              autoFocus
+              type="text"
+              id="mortgage-amount"
+              value={displayedAmount}
+              onChange={handleAmountChange}
+              onFocus={handleAmountFocus}
+              onBlur={handleAmountBlur}
+            />
+          </div>
           {amountError && <p>{amountError}</p>}
         </div>
 
-        <label htmlFor="mortgage-term">Mortgage Term</label>
-        <div className="form__mortgage-term">
-          <input
-            type="text"
-            id="mortgage-term"
-            value={term}
-            onChange={handleTermChange}
-          />
-          <span>years</span>
+        <div>
+          <label htmlFor="mortgage-term">Mortgage Term</label>
+          <div className="form__input">
+            <input
+              type="text"
+              id="mortgage-term"
+              value={term}
+              onChange={handleTermChange}
+            />
+            <span className="form__unit form__unit--right">years</span>
+          </div>
           {termError && <p>{termError}</p>}
         </div>
 
-        <label htmlFor="interest-rate">Interest Rate</label>
-        <div className="form__interest-rate">
-          <input
-            type="text"
-            id="interest-rate"
-            value={interest}
-            onChange={handleInterestChange}
-          />
-          <span>%</span>
+        <div>
+          <label htmlFor="interest-rate">Interest Rate</label>
+          <div className="form__input">
+            <input
+              type="text"
+              id="interest-rate"
+              value={interest}
+              onChange={handleInterestChange}
+            />
+            <span className="form__unit form__unit--right">%</span>
+          </div>
           {interestError && <p>{interestError}</p>}
         </div>
 
         <fieldset>
           <legend> Mortgage Type </legend>
 
-          <div>
+          <div className="form__input form__input--radio">
             <input
               type="radio"
               name="mortgage-type"
@@ -115,7 +134,7 @@ export default function Form({
             <label htmlFor="repayment">Repayment</label>
           </div>
 
-          <div>
+          <div className="form__input form__input--radio">
             <input
               type="radio"
               name="mortgage-type"
@@ -130,7 +149,11 @@ export default function Form({
           </div>
         </fieldset>
 
-        <button type="submit" onClick={handleCalculate}>
+        <button
+          type="submit"
+          onClick={handleCalculate}
+          className="form__calc-btn"
+        >
           <CalcIcon />
           <span>Calculate Repayments</span>
         </button>
