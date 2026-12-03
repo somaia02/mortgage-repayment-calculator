@@ -2,7 +2,15 @@
   padding-block: 1rem;
   background-color: white;
 }
+.form__header {
+  @media (width > 750px) {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+}
 .form__header h1 {
+  font-size: 1.5rem;
   color: var(--slate-900);
   margin-block: 0.5rem;
 }
@@ -10,11 +18,17 @@
   background-color: transparent;
   border: none;
   padding: 0;
+  cursor: pointer;
 }
 .form__clear-txt {
   border-bottom: var(--slate-500) solid 2px;
   color: var(--slate-700);
-  font-size: 1.125rem;
+  font: inherit;
+  text-wrap: nowrap;
+
+  &:hover {
+    color: var(--slate-900);
+  }
 }
 .form-content {
   padding-block: 1rem;
@@ -24,16 +38,31 @@
   gap: 0.5rem;
 }
 .form__input {
-  border: var(--slate-500) solid 1px;
+  --border-color: var(--slate-500);
+  --unit-color: currentColor;
+  --unit-bg-color: var(--slate-100);
+
+  border: var(--border-color) solid 1px;
   border-radius: 8px;
   margin-block: 0.5rem;
 
   display: flex;
   gap: 0.5rem;
   overflow: hidden;
+
+  &:focus-within:not(.form__input--error) {
+    --border-color: var(--lime-400);
+    --unit-bg-color: var(--lime-400);
+    --unit-color: var(--slate-900);
+  }
+  &:hover {
+    --border-color: var(--slate-700);
+  }
 }
 .form__input--error {
-  border-color: var(--red);
+  --border-color: var(--red);
+  --unit-color: white;
+  --unit-bg-color: var(--red);
 }
 input[type="text"] {
   border: none;
@@ -47,15 +76,19 @@ input[type="text"] {
 }
 .form__unit {
   padding: 0.5rem 1rem;
-  background-color: var(--slate-100);
+  background-color: var(--unit-bg-color);
+  color: var(--unit-color);
   font-weight: 600;
-}
-.form__unit--error {
-  background-color: var(--red);
-  color: white;
 }
 .form__unit--right {
   margin-inline: auto 0;
+}
+.form__term-and-rate {
+  display: contents;
+  @media (width > 750px) {
+    display: flex;
+    gap: 1rem;
+  }
 }
 .form-content fieldset {
   border: none;
@@ -69,14 +102,21 @@ input[type="text"] {
   font-weight: 500;
 
   &:has(input[type="radio"]:checked) {
-    border: hsl(from var(--lime) h s l / 0.5) solid 1px;
-    background-color: hsl(from var(--lime) h s l / 0.25);
+    border: var(--lime-300) solid 1px;
+    background-color: hsl(from var(--lime-400) h s l / 0.25);
+  }
+  &:hover {
+    border: var(--lime-300) solid 1px;
+  }
+  label {
+    width: 100%;
   }
 }
 input[type="radio"] {
   margin: 0;
 }
 .form__calc-btn {
+  cursor: pointer;
   border: none;
   border-radius: 100vw;
   font: inherit;
@@ -86,8 +126,12 @@ input[type="radio"] {
   justify-content: center;
   align-items: center;
   gap: 1rem;
-  background-color: var(--lime);
+  background-color: var(--lime-400);
   padding: 1rem 2rem;
+
+  &:hover {
+    background-color: var(--lime-300);
+  }
   @media (width > 750px) {
     width: fit-content;
   }

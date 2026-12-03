@@ -10,7 +10,7 @@
   padding-inline: 1rem;
 }
 .calculator {
-  max-width: 1000px;
+  max-width: 850px;
   overflow: hidden;
   @media (width > 750px) {
     border-radius: 16px;
