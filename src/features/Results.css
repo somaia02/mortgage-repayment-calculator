@@ -1,9 +1,14 @@
 .results {
   background-color: var(--slate-900);
   padding-block: 2rem;
+  @media (width > 750px) {
+    border-bottom-left-radius: 36px;
+  }
 }
 .results__empty {
+  height: 100%;
   display: grid;
+  place-content: center;
   justify-items: center;
   text-align: center;
 }

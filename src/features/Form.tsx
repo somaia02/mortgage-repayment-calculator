@@ -3,118 +3,151 @@ import { CalcIcon } from "../icons";
 import "./Form.css";
 
 interface IForm {
-  amount: string;
-  setAmount: (a: string) => void;
-  term: string;
-  setTerm: (t: string) => void;
-  interest: string;
-  setInterest: (i: string) => void;
-  type: "repayment" | "interest-only";
-  setType: (t: "repayment" | "interest-only") => void;
-  calculate: () => void;
-  onClear: () => void;
+  setMonthlyPayment: (a: string) => void;
+  setTotalPayment: (a: string) => void;
 }
 
-export default function Form({
-  amount,
-  setAmount,
-  term,
-  setTerm,
-  interest,
-  setInterest,
-  type,
-  setType,
-  calculate,
-  onClear,
-}: IForm) {
-  const [displayedAmount, setDisplayedAmount] = useState("");
+export default function Form({ setMonthlyPayment, setTotalPayment }: IForm) {
+  const [amount, setAmount] = useState({ clean: "", displayed: "" });
+  const [term, setTerm] = useState("");
+  const [interest, setInterest] = useState("");
+  const [type, setType] = useState<"repayment" | "interest-only">("repayment");
+
   const [amountError, setAmountError] = useState("");
   const [interestError, setInterestError] = useState("");
   const [termError, setTermError] = useState("");
 
   function handleAmountFocus() {
-    setDisplayedAmount(amount);
+    setAmount({ ...amount, displayed: amount.clean });
   }
   function handleAmountBlur() {
-    setDisplayedAmount(
-      amount === "" ? "" : Number(amount).toLocaleString("en-US"),
-    );
+    setAmount({
+      ...amount,
+      displayed:
+        amount.clean === "" ? "" : Number(amount.clean).toLocaleString("en-US"),
+    });
   }
   function handleAmountChange(e: React.ChangeEvent<HTMLInputElement>) {
-    setAmount(e.target.value);
-    setDisplayedAmount(e.target.value);
-    validateInput(setAmountError, e.target.value);
+    setAmount({ clean: e.target.value, displayed: e.target.value });
+    setAmountError(validateInput(e.target.value));
   }
   function handleInterestChange(e: React.ChangeEvent<HTMLInputElement>) {
     setInterest(e.target.value);
-    validateInput(setInterestError, e.target.value);
+    setInterestError(validateInput(e.target.value));
   }
   function handleTermChange(e: React.ChangeEvent<HTMLInputElement>) {
     setTerm(e.target.value);
-    validateInput(setTermError, e.target.value);
+    setTermError(validateInput(e.target.value, false));
   }
   function handleCalculate(e: React.MouseEvent) {
     e.preventDefault();
 
-    validateInput(setAmountError, amount);
-    validateInput(setInterestError, interest);
-    validateInput(setTermError, term);
+    const amountMsg = validateInput(amount.clean);
+    setAmountError(amountMsg);
+    const interestMsg = validateInput(interest);
+    setInterestError(interestMsg);
+    const termMsg = validateInput(term, false);
+    setTermError(termMsg);
+
+    if (amountMsg || interestMsg || termMsg) return;
 
     // Calculate
     calculate();
+  }
+  function calculate() {
+    const p = Number(amount.clean);
+    const r = Number(interest) / 100 / 12;
+    const n = Number(term) * 12;
+    const res = p * ((r * (1 + r) ** n) / ((1 + r) ** n - 1));
+    if (type === "interest-only") {
+      setMonthlyPayment((0.01 * res).toFixed(2));
+      setTotalPayment((0.01 * res * n).toFixed(2));
+    } else {
+      setMonthlyPayment(res.toFixed(2));
+      setTotalPayment((res * n).toFixed(2));
+    }
+  }
+  function handleClear() {
+    setAmount({ clean: "", displayed: "" });
+    setTerm("");
+    setInterest("");
+    setType("repayment");
+    setMonthlyPayment("");
+    setTotalPayment("");
+    setAmountError("");
+    setInterestError("");
+    setTermError("");
   }
   return (
     <form className="form container">
       <header className="form__header">
         <h1>Mortgage Calculator</h1>
-        <button className="form__clear-btn" type="reset" onClick={onClear}>
+        <button className="form__clear-btn" type="reset" onClick={handleClear}>
           <span className="form__clear-txt">Clear All</span>
         </button>
       </header>
       <main className="form-content">
         <div>
           <label htmlFor="mortgage-amount">Mortgage Amount</label>
-          <div className="form__input">
-            <span className="form__unit">£</span>
+          <div
+            className={`form__input ${amountError === "" ? "" : "form__input--error"}`}
+          >
+            <span
+              className={`form__unit ${amountError === "" ? "" : "form__unit--error"}`}
+            >
+              £
+            </span>
             <input
               autoFocus
               type="text"
               id="mortgage-amount"
-              value={displayedAmount}
+              value={amount.displayed}
               onChange={handleAmountChange}
               onFocus={handleAmountFocus}
               onBlur={handleAmountBlur}
             />
           </div>
-          {amountError && <p>{amountError}</p>}
+          {amountError && <p className="form__error">{amountError}</p>}
         </div>
 
         <div>
           <label htmlFor="mortgage-term">Mortgage Term</label>
-          <div className="form__input">
+          <div
+            className={`form__input ${termError === "" ? "" : "form__input--error"}`}
+          >
             <input
               type="text"
               id="mortgage-term"
               value={term}
               onChange={handleTermChange}
             />
-            <span className="form__unit form__unit--right">years</span>
+            <span
+              className={`form__unit form__unit--right ${termError === "" ? "" : "form__unit--error"}`}
+            >
+              years
+            </span>
           </div>
-          {termError && <p>{termError}</p>}
+          {termError && <p className="form__error">{termError}</p>}
         </div>
 
         <div>
           <label htmlFor="interest-rate">Interest Rate</label>
-          <div className="form__input">
+          <div
+            className={`form__input ${interestError === "" ? "" : "form__input--error"}`}
+          >
             <input
               type="text"
               id="interest-rate"
               value={interest}
               onChange={handleInterestChange}
             />
-            <span className="form__unit form__unit--right">%</span>
+            <span
+              className={`form__unit form__unit--right ${interestError === "" ? "" : "form__unit--error"}`}
+            >
+              %
+            </span>
           </div>
-          {interestError && <p>{interestError}</p>}
+          {interestError && <p className="form__error">{interestError}</p>}
         </div>
 
         <fieldset>
@@ -162,12 +195,15 @@ export default function Form({
   );
 }
 
-function validateInput(setError: (i: string) => void, val: string) {
+function validateInput(val: string, zeroAccepted = true) {
   if (val === "") {
-    setError("This field is required");
+    return "This field is required";
   } else if (Number.isFinite(Number(val))) {
-    setError("");
+    if (Number(val) < 0 || (Number(val) === 0 && !zeroAccepted)) {
+      return "Invalid value";
+    }
+    return "";
   } else {
-    setError("Invalid value");
+    return "Invalid value";
   }
 }
