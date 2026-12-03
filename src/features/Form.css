@@ -1,5 +1,6 @@
 .form {
   padding-block: 1rem;
+  background-color: white;
 }
 .form__header h1 {
   color: var(--slate-900);
@@ -31,6 +32,9 @@
   gap: 0.5rem;
   overflow: hidden;
 }
+.form__input--error {
+  border-color: var(--red);
+}
 input[type="text"] {
   border: none;
   outline: none;
@@ -45,6 +49,10 @@ input[type="text"] {
   padding: 0.5rem 1rem;
   background-color: var(--slate-100);
   font-weight: 600;
+}
+.form__unit--error {
+  background-color: var(--red);
+  color: white;
 }
 .form__unit--right {
   margin-inline: auto 0;
@@ -79,5 +87,12 @@ input[type="radio"] {
   align-items: center;
   gap: 1rem;
   background-color: var(--lime);
-  padding: 1rem;
+  padding: 1rem 2rem;
+  @media (width > 750px) {
+    width: fit-content;
+  }
+}
+.form__error {
+  color: var(--red);
+  margin-block-start: 0;
 }

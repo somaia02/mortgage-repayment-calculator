@@ -1,3 +1,20 @@
+#root {
+  min-height: 100vh;
+  @media (width > 750px) {
+    display: grid;
+    place-items: center;
+    background-color: var(--slate-100);
+  }
+}
 .container {
   padding-inline: 1rem;
+}
+.calculator {
+  max-width: 1000px;
+  overflow: hidden;
+  @media (width > 750px) {
+    border-radius: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
 }
