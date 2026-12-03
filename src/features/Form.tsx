@@ -92,11 +92,7 @@ export default function Form({ setMonthlyPayment, setTotalPayment }: IForm) {
           <div
             className={`form__input ${amountError === "" ? "" : "form__input--error"}`}
           >
-            <span
-              className={`form__unit ${amountError === "" ? "" : "form__unit--error"}`}
-            >
-              £
-            </span>
+            <span className="form__unit">£</span>
             <input
               autoFocus
               type="text"
@@ -110,44 +106,37 @@ export default function Form({ setMonthlyPayment, setTotalPayment }: IForm) {
           {amountError && <p className="form__error">{amountError}</p>}
         </div>
 
-        <div>
-          <label htmlFor="mortgage-term">Mortgage Term</label>
-          <div
-            className={`form__input ${termError === "" ? "" : "form__input--error"}`}
-          >
-            <input
-              type="text"
-              id="mortgage-term"
-              value={term}
-              onChange={handleTermChange}
-            />
-            <span
-              className={`form__unit form__unit--right ${termError === "" ? "" : "form__unit--error"}`}
+        <div className="form__term-and-rate">
+          <div>
+            <label htmlFor="mortgage-term">Mortgage Term</label>
+            <div
+              className={`form__input ${termError === "" ? "" : "form__input--error"}`}
             >
-              years
-            </span>
+              <input
+                type="text"
+                id="mortgage-term"
+                value={term}
+                onChange={handleTermChange}
+              />
+              <span className="form__unit form__unit--right">years</span>
+            </div>
+            {termError && <p className="form__error">{termError}</p>}
           </div>
-          {termError && <p className="form__error">{termError}</p>}
-        </div>
-
-        <div>
-          <label htmlFor="interest-rate">Interest Rate</label>
-          <div
-            className={`form__input ${interestError === "" ? "" : "form__input--error"}`}
-          >
-            <input
-              type="text"
-              id="interest-rate"
-              value={interest}
-              onChange={handleInterestChange}
-            />
-            <span
-              className={`form__unit form__unit--right ${interestError === "" ? "" : "form__unit--error"}`}
+          <div>
+            <label htmlFor="interest-rate">Interest Rate</label>
+            <div
+              className={`form__input ${interestError === "" ? "" : "form__input--error"}`}
             >
-              %
-            </span>
+              <input
+                type="text"
+                id="interest-rate"
+                value={interest}
+                onChange={handleInterestChange}
+              />
+              <span className="form__unit form__unit--right">%</span>
+            </div>
+            {interestError && <p className="form__error">{interestError}</p>}
           </div>
-          {interestError && <p className="form__error">{interestError}</p>}
         </div>
 
         <fieldset>
