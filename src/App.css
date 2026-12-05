@@ -8,6 +8,9 @@
 }
 .container {
   padding-inline: 1rem;
+  @media (width > 750px) {
+    padding-inline: 2rem;
+  }
 }
 .calculator {
   max-width: 850px;

@@ -11,6 +11,7 @@ This is a solution to the [Mortgage repayment calculator challenge on Frontend M
 - [My process](#my-process)
   - [Built with](#built-with)
   - [What I learned](#what-i-learned)
+  - [Useful resources](#useful-resources)
 
 ## Overview
 
@@ -26,8 +27,8 @@ Users should be able to:
 
 ### Screenshot
 
-![](./desktop.png)
-![](./mobile.png)
+![](./screenshots/desktop.png)
+![](./screenshots/mobile.png)
 
 ### Links
 
@@ -57,3 +58,7 @@ function handleAmountBlur() {
   });
 }
 ```
+
+### Useful resources
+
+- [onSubmit vs onClick](https://tevpro.com/blog/who-fires-first-onclick-or-onsubmit) - This helped me understand why we should keep the validation in the submit handler instead of the submit button click handler. Firing a click event when a form is submitted via other methods depends on the browser and is not guaranteed.

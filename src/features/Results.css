@@ -1,6 +1,6 @@
 .results {
   background-color: var(--slate-900);
-  padding-block: 2rem;
+  padding-block: 1rem;
   @media (width > 750px) {
     border-bottom-left-radius: 36px;
   }
@@ -15,7 +15,7 @@
 .results__title {
   font-size: 1.5rem;
   color: white;
-  margin-block: 2rem 1rem;
+  margin-block: 1rem;
 }
 .results__txt {
   color: var(--slate-300);
@@ -23,23 +23,23 @@
   line-height: 1.5;
 }
 .results__values {
-  padding: 2rem 1rem;
-  margin-top: 2rem;
+  padding: 1rem;
+  margin-block: 2rem 1rem;
   background-color: hsl(from var(--slate-900) h s calc(l * 0.7));
   border-radius: 8px;
   border-top: var(--lime-400) solid 5px;
 }
 .results__monthly {
-  font-size: 3rem;
+  font-size: 2.5rem;
   color: var(--lime-400);
   border-block-end: var(--slate-700) solid 1px;
-  padding-block: 1rem;
+  padding-block: 0 1rem;
   margin-block: 0 1rem;
   font-weight: 600;
 }
 .results__total {
   font-size: 1.5rem;
   color: white;
-  margin-block: 1rem 0;
+  margin-block: 0.5rem;
   font-weight: 600;
 }

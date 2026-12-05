@@ -1,13 +1,18 @@
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import { CalcIcon } from "../icons";
 import "./Form.css";
 
 interface IForm {
   setMonthlyPayment: (a: string) => void;
   setTotalPayment: (a: string) => void;
+  resRef: React.RefObject<HTMLElement | null>;
 }
 
-export default function Form({ setMonthlyPayment, setTotalPayment }: IForm) {
+export default function Form({
+  setMonthlyPayment,
+  setTotalPayment,
+  resRef,
+}: IForm) {
   const [amount, setAmount] = useState({ clean: "", displayed: "" });
   const [term, setTerm] = useState("");
   const [interest, setInterest] = useState("");
@@ -16,6 +21,8 @@ export default function Form({ setMonthlyPayment, setTotalPayment }: IForm) {
   const [amountError, setAmountError] = useState("");
   const [interestError, setInterestError] = useState("");
   const [termError, setTermError] = useState("");
+  const errorId = useId();
+  const inputId = useId();
 
   function handleAmountFocus() {
     setAmount({ ...amount, displayed: amount.clean });
@@ -39,7 +46,7 @@ export default function Form({ setMonthlyPayment, setTotalPayment }: IForm) {
     setTerm(e.target.value);
     setTermError(validateInput(e.target.value, false));
   }
-  function handleCalculate(e: React.MouseEvent) {
+  function handleCalculate(e: React.SubmitEvent) {
     e.preventDefault();
 
     const amountMsg = validateInput(amount.clean);
@@ -53,6 +60,9 @@ export default function Form({ setMonthlyPayment, setTotalPayment }: IForm) {
 
     // Calculate
     calculate();
+    if (resRef) {
+      resRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
   function calculate() {
     const p = Number(amount.clean);
@@ -60,8 +70,8 @@ export default function Form({ setMonthlyPayment, setTotalPayment }: IForm) {
     const n = Number(term) * 12;
     const res = p * ((r * (1 + r) ** n) / ((1 + r) ** n - 1));
     if (type === "interest-only") {
-      setMonthlyPayment((0.01 * res).toFixed(2));
-      setTotalPayment((0.01 * res * n).toFixed(2));
+      setMonthlyPayment((p * r).toFixed(2));
+      setTotalPayment((p * r * n).toFixed(2));
     } else {
       setMonthlyPayment(res.toFixed(2));
       setTotalPayment((res * n).toFixed(2));
@@ -79,7 +89,7 @@ export default function Form({ setMonthlyPayment, setTotalPayment }: IForm) {
     setTermError("");
   }
   return (
-    <form className="form container">
+    <form className="form container" onSubmit={handleCalculate}>
       <header className="form__header">
         <h1>Mortgage Calculator</h1>
         <button className="form__clear-btn" type="reset" onClick={handleClear}>
@@ -88,7 +98,7 @@ export default function Form({ setMonthlyPayment, setTotalPayment }: IForm) {
       </header>
       <main className="form-content">
         <div>
-          <label htmlFor="mortgage-amount">Mortgage Amount</label>
+          <label htmlFor={inputId + "-amount"}>Mortgage Amount</label>
           <div
             className={`form__input ${amountError === "" ? "" : "form__input--error"}`}
           >
@@ -96,46 +106,70 @@ export default function Form({ setMonthlyPayment, setTotalPayment }: IForm) {
             <input
               autoFocus
               type="text"
-              id="mortgage-amount"
+              id={inputId + "-amount"}
               value={amount.displayed}
               onChange={handleAmountChange}
               onFocus={handleAmountFocus}
               onBlur={handleAmountBlur}
+              aria-invalid={amountError !== ""}
+              aria-errormessage={errorId + "-amount"}
             />
           </div>
-          {amountError && <p className="form__error">{amountError}</p>}
+          <p
+            className="form__error"
+            id={errorId + "-amount"}
+            aria-live="polite"
+          >
+            {amountError}
+          </p>
         </div>
 
         <div className="form__term-and-rate">
           <div>
-            <label htmlFor="mortgage-term">Mortgage Term</label>
+            <label htmlFor={inputId + "-term"}>Mortgage Term</label>
             <div
               className={`form__input ${termError === "" ? "" : "form__input--error"}`}
             >
               <input
                 type="text"
-                id="mortgage-term"
+                id={inputId + "-term"}
                 value={term}
                 onChange={handleTermChange}
+                aria-invalid={termError !== ""}
+                aria-errormessage={errorId + "-term"}
               />
               <span className="form__unit form__unit--right">years</span>
             </div>
-            {termError && <p className="form__error">{termError}</p>}
+            <p
+              className="form__error"
+              id={errorId + "-term"}
+              aria-live="polite"
+            >
+              {termError}
+            </p>
           </div>
           <div>
-            <label htmlFor="interest-rate">Interest Rate</label>
+            <label htmlFor={inputId + "-interest"}>Interest Rate</label>
             <div
               className={`form__input ${interestError === "" ? "" : "form__input--error"}`}
             >
               <input
                 type="text"
-                id="interest-rate"
+                id={inputId + "-interest"}
                 value={interest}
                 onChange={handleInterestChange}
+                aria-invalid={interestError !== ""}
+                aria-errormessage={errorId + "-interest"}
               />
               <span className="form__unit form__unit--right">%</span>
             </div>
-            {interestError && <p className="form__error">{interestError}</p>}
+            <p
+              className="form__error"
+              id={errorId + "-interest"}
+              aria-live="polite"
+            >
+              {interestError}
+            </p>
           </div>
         </div>
 
@@ -147,13 +181,13 @@ export default function Form({ setMonthlyPayment, setTotalPayment }: IForm) {
               type="radio"
               name="mortgage-type"
               value="repayment"
-              id="repayment"
+              id={inputId + "-repayment"}
               checked={type === "repayment"}
               onChange={(e) =>
                 setType(e.target.value as "repayment" | "interest-only")
               }
             />
-            <label htmlFor="repayment">Repayment</label>
+            <label htmlFor={inputId + "-repayment"}>Repayment</label>
           </div>
 
           <div className="form__input form__input--radio">
@@ -161,21 +195,17 @@ export default function Form({ setMonthlyPayment, setTotalPayment }: IForm) {
               type="radio"
               name="mortgage-type"
               value="interest-only"
-              id="interest-only"
+              id={inputId + "-interest-only"}
               checked={type === "interest-only"}
               onChange={(e) =>
                 setType(e.target.value as "repayment" | "interest-only")
               }
             />
-            <label htmlFor="interest-only">Interest Only</label>
+            <label htmlFor={inputId + "-interest-only"}>Interest Only</label>
           </div>
         </fieldset>
 
-        <button
-          type="submit"
-          onClick={handleCalculate}
-          className="form__calc-btn"
-        >
+        <button type="submit" className="form__calc-btn">
           <CalcIcon />
           <span>Calculate Repayments</span>
         </button>

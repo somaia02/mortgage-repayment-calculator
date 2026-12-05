@@ -12,7 +12,7 @@
 .form__header h1 {
   font-size: 1.5rem;
   color: var(--slate-900);
-  margin-block: 0.5rem;
+  margin-block: 1rem 0.5rem;
 }
 .form__clear-btn {
   background-color: transparent;
